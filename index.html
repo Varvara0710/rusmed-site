@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>RusMed | Медицинская навигация в России</title>
+    <title>MedMasar | Медицинская навигация в России</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* ========== ВЕСЬ ВАШ СТИЛЬ ОСТАЁТСЯ БЕЗ ИЗМЕНЕНИЙ ========== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #2c3e50; background-color: #ffffff; }
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
@@ -58,13 +57,16 @@
         .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
         footer { background: #1a2a3a; color: #a0b3c9; text-align: center; padding: 30px 0; }
         @media (max-width: 768px) { .hero-content h1 { font-size: 36px; } .header-flex { flex-direction: column; gap: 15px; } .nav-links { justify-content: center; } .section { padding: 50px 0; } }
+        body[dir="rtl"] { text-align: right; }
+        body[dir="rtl"] .nav-links { flex-direction: row-reverse; }
+        body[dir="rtl"] .contact-grid { flex-direction: row-reverse; }
     </style>
 </head>
 <body>
 
 <header>
     <div class="container header-flex">
-        <a href="#" class="logo">Rus<span>Med</span></a>
+        <a href="#" class="logo">Med<span>Masar</span></a>
         <div class="nav-links">
             <a href="#services" data-lang-key="nav_services">Услуги</a>
             <a href="#how" data-lang-key="nav_how">Как мы работаем</a>
@@ -74,6 +76,7 @@
             <div class="lang-switch">
                 <button class="lang-btn active" data-lang="ru">RU</button>
                 <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="ar">AR</button>
             </div>
         </div>
     </div>
@@ -142,7 +145,7 @@
         <div class="container">
             <h2 class="section-title" data-lang-key="testimonials_title">Отзывы наших пациентов</h2>
             <div class="testimonials-grid">
-                <div class="testimonial-card"><p class="testimonial-text">«Огромное спасибо команде RusMed! Организовали всё быстро, нашли отличную клинику в Москве. Переводчики были всегда на связи.»</p><p class="testimonial-author">— Айдар, Казахстан</p></div>
+                <div class="testimonial-card"><p class="testimonial-text">«Огромное спасибо команде MedMasar! Организовали всё быстро, нашли отличную клинику в Москве. Переводчики были всегда на связи.»</p><p class="testimonial-author">— Айдар, Казахстан</p></div>
                 <div class="testimonial-card"><p class="testimonial-text">«Профессионалы своего дела. Помогли с лечением в Санкт-Петербурге. Встретили в аэропорту, помогли с документами.»</p><p class="testimonial-author">— Лилия, Узбекистан</p></div>
             </div>
         </div>
@@ -155,15 +158,15 @@
                 <div class="contact-info">
                     <p><i class="fas fa-phone-alt"></i> <a href="tel:+79998987400">+7 (999) 898-74-00</a></p>
                     <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/79998987400">WhatsApp: +7 (999) 898-74-00</a></p>
-                    <p><i class="fab fa-telegram"></i> <a href="https://t.me/RusMed_26">Telegram: @RusMed_26</a></p>
-                    <p><i class="fas fa-envelope"></i> <a href="mailto:info@rusmed.ru">info@rusmed.ru</a></p>
+                    <p><i class="fab fa-telegram"></i> <a href="https://t.me/MedMasar_26">Telegram: @MedMasar_26</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:info@medmasar.ru">info@medmasar.ru</a></p>
                 </div>
                 <div class="contact-form">
                     <form id="contactForm">
-                        <div class="form-group"><input type="text" id="name" name="name" placeholder="Ваше имя *" required></div>
-                        <div class="form-group"><input type="tel" id="phone" name="phone" placeholder="Телефон *" required></div>
-                        <div class="form-group"><input type="email" id="email" name="email" placeholder="Email"></div>
-                        <div class="form-group"><textarea id="message" name="message" rows="4" placeholder="Опишите вашу ситуацию..."></textarea></div>
+                        <div class="form-group"><input type="text" name="name" placeholder="Ваше имя *" required></div>
+                        <div class="form-group"><input type="tel" name="phone" placeholder="Телефон *" required></div>
+                        <div class="form-group"><input type="email" name="email" placeholder="Email"></div>
+                        <div class="form-group"><textarea name="message" rows="4" placeholder="Опишите вашу ситуацию..."></textarea></div>
                         <button type="submit" class="btn">Отправить заявку</button>
                     </form>
                     <div id="formStatus" style="margin-top: 15px; font-weight: bold;"></div>
@@ -175,7 +178,7 @@
 
 <footer>
     <div class="container">
-        <p>&copy; 2025 RusMed. Все права защищены.</p>
+        <p>&copy; 2025 MedMasar. Все права защищены.</p>
     </div>
 </footer>
 
@@ -207,27 +210,55 @@
             step3_title: "Clinic Selection", step3_desc: "We choose the best option.", step4_title: "Trip Organization", step4_desc: "Visas, tickets, accommodation.",
             step5_title: "Support", step5_desc: "24/7 support during treatment.",
             testimonials_title: "Our Patients' Testimonials", contact_title: "Contact Us", clinics_title: "Our partners – leading clinics in Moscow"
+        },
+        ar: {
+            nav_services: "الخدمات", nav_how: "كيف نعمل", nav_clinics: "العيادات", nav_testimonials: "آراء المرضى", nav_contact: "اتصل بنا",
+            hero_title: "التوجيه الطبي في روسيا", hero_desc: "مرافقة كاملة للمرضى الأجانب: من اختيار العيادة إلى العودة إلى المنزل.",
+            hero_btn: "أرسل طلباً", hero_btn2: "اعرف المزيد",
+            about_title: "مَن نحن", about_desc: "نحن فريق من المهنيين يجمع بين الأطباء والصيادلة. هدفنا جعل السياحة العلاجية في روسيا متاحة وآمنة ومريحة لكل مريض.",
+            services_title: "خدماتنا", service1_title: "اختيار العيادة", service1_desc: "اختيار فردي للمؤسسة الطبية وفقاً لتشخيصك وميزانيتك.",
+            service2_title: "مرافقة مع ترجمة", service2_desc: "مترجمون طبيون محترفون في جميع مراحل العلاج.",
+            service3_title: "لوجستيات كاملة", service3_desc: "دعم التأشيرات، النقل، حجز السكن والتذاكر.",
+            how_title: "كيف نعمل", step1_title: "طلب", step1_desc: "تترك طلباً على الموقع.", step2_title: "استشارة", step2_desc: "تحليل مجاني لوضعك.",
+            step3_title: "اختيار العيادة", step3_desc: "نختار أفضل خيار.", step4_title: "تنظيم الرحلة", step4_desc: "تأشيرات، تذاكر، سكن.",
+            step5_title: "المرافقة", step5_desc: "دعم 24/7 أثناء العلاج.",
+            testimonials_title: "آراء مرضانا", contact_title: "اتصل بنا", clinics_title: "شركاؤنا – أبرز عيادات موسكو"
         }
     };
+
     let currentLang = 'ru';
+
     function updateLanguage() {
         document.querySelectorAll('[data-lang-key]').forEach(el => {
             const key = el.getAttribute('data-lang-key');
-            if (translations[currentLang][key]) {
-                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = translations[currentLang][key];
-                else el.innerText = translations[currentLang][key];
+            if (translations[currentLang] && translations[currentLang][key]) {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[currentLang][key];
+                } else {
+                    el.innerText = translations[currentLang][key];
+                }
             }
         });
         document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-        if (document.querySelector(`.lang-btn[data-lang="${currentLang}"]`)) document.querySelector(`.lang-btn[data-lang="${currentLang}"]`).classList.add('active');
+        const activeBtn = document.querySelector(`.lang-btn[data-lang="${currentLang}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+        if (currentLang === 'ar') {
+            document.body.setAttribute('dir', 'rtl');
+        } else {
+            document.body.removeAttribute('dir');
+        }
     }
+
     document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => { currentLang = btn.getAttribute('data-lang'); updateLanguage(); });
+        btn.addEventListener('click', () => {
+            currentLang = btn.getAttribute('data-lang');
+            updateLanguage();
+        });
     });
     updateLanguage();
 
-    // === ИСПРАВЛЕННАЯ ОТПРАВКА В GOOGLE SHEETS ===
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynfWi9wvxJ6BgNh7AFQmrhpbdl_Ane4YkVTNb7CXBb24MM6qQCe9aaYOXMIxW8CgLN/exec';
+    // ОТПРАВКА В GOOGLE SHEETS (ваш URL скрипта)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynfWi9wvxJ6BgNh7AFQmrhpbdl_Ane4YkVTNb7CXBb24MM6qQCe9aaYOXMIxW8CgLN/exec';
 
     const form = document.getElementById('contactForm');
     const statusDiv = document.getElementById('formStatus');
@@ -235,45 +266,27 @@
     if (form) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            statusDiv.innerText = 'Отправка...';
-
-            // Собираем данные в формате application/x-www-form-urlencoded
+            statusDiv.innerText = (currentLang === 'ru' ? 'Отправка...' : (currentLang === 'en' ? 'Sending...' : 'جاري الإرسال...'));
             const formData = new FormData(form);
-            const urlEncodedData = new URLSearchParams(formData);
-            // Добавляем timestamp
-            urlEncodedData.append('timestamp', new Date().toISOString());
+            const data = new URLSearchParams(formData);
+            data.append('timestamp', new Date().toISOString());
 
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: urlEncodedData
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: data
                 });
-                
-                // Так как мы используем mode: 'no-cors' (по умолчанию не ставим), то response может быть opaque.
-                // Но скрипт возвращает JSON. Если нет CORS, то response.ok может быть false.
-                // Попробуем прочитать ответ как текст.
-                const text = await response.text();
-                let result;
-                try {
-                    result = JSON.parse(text);
-                } catch (e) {
-                    // Если не JSON, но статус 200 – считаем успехом
-                    if (response.ok) result = { result: 'success' };
-                    else throw new Error('Ошибка сервера');
-                }
-                
+                const result = await response.json();
                 if (result.result === 'success') {
-                    statusDiv.innerText = 'Заявка отправлена! Мы свяжемся с вами.';
+                    statusDiv.innerText = (currentLang === 'ru' ? 'Заявка отправлена! Мы свяжемся с вами.' : (currentLang === 'en' ? 'Request sent! We will contact you.' : 'تم إرسال الطلب! سنتواصل معك.'));
                     form.reset();
                 } else {
-                    throw new Error(result.error || 'Неизвестная ошибка');
+                    throw new Error(result.error);
                 }
             } catch (error) {
-                statusDiv.innerText = 'Ошибка отправки. Попробуйте позже или напишите нам в WhatsApp.';
-                console.error('Ошибка:', error);
+                console.error(error);
+                statusDiv.innerText = (currentLang === 'ru' ? 'Ошибка отправки. Попробуйте позже или напишите нам в WhatsApp.' : (currentLang === 'en' ? 'Sending error. Try again later or write to us on WhatsApp.' : 'خطأ في الإرسال. حاول مرة أخرى أو اكتب لنا على واتساب.'));
             }
         });
     }
