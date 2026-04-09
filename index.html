@@ -6,276 +6,58 @@
     <title>RusMed | Медицинская навигация в России</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        .btn {
-            display: inline-block;
-            background: #2c6e9e;
-            color: #fff;
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        .btn:hover {
-            background: #1a4b6e;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #2c6e9e;
-            color: #2c6e9e;
-        }
-        .btn-outline:hover {
-            background: #2c6e9e;
-            color: #fff;
-        }
-        header {
-            background: #fff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .header-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-            flex-wrap: wrap;
-        }
-        .logo {
-            font-size: 28px;
-            font-weight: 700;
-            color: #2c6e9e;
-            text-decoration: none;
-        }
-        .logo span {
-            color: #5dade2;
-        }
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .nav-links a {
-            text-decoration: none;
-            color: #2c3e50;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover {
-            color: #2c6e9e;
-        }
-        .lang-switch {
-            display: flex;
-            gap: 5px;
-        }
-        .lang-btn {
-            background: none;
-            border: 1px solid #ddd;
-            padding: 5px 10px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        .lang-btn.active {
-            background: #2c6e9e;
-            color: white;
-            border-color: #2c6e9e;
-        }
-        .hero {
-            background: linear-gradient(135deg, #eef2f7 0%, #ffffff 100%);
-            padding: 80px 0;
-        }
-        .hero-grid {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-            flex-wrap: wrap;
-        }
-        .hero-content {
-            flex: 1;
-        }
-        .hero-content h1 {
-            font-size: 48px;
-            color: #1a4b6e;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-        .hero-content p {
-            font-size: 18px;
-            color: #4a627a;
-            margin-bottom: 30px;
-        }
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .hero-image {
-            flex: 1;
-            text-align: center;
-        }
-        .hero-image img {
-            max-width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
-        }
-        .section {
-            padding: 80px 0;
-        }
-        .section-title {
-            text-align: center;
-            font-size: 36px;
-            margin-bottom: 20px;
-            color: #1a4b6e;
-        }
-        .section-subtitle {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 50px;
-            color: #4a627a;
-        }
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .service-card {
-            background: #f8fafc;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            transition: transform 0.3s;
-        }
-        .service-card:hover {
-            transform: translateY(-5px);
-        }
-        .service-card i {
-            font-size: 48px;
-            color: #2c6e9e;
-            margin-bottom: 20px;
-        }
-        .steps {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-        }
-        .step {
-            flex: 1;
-            min-width: 200px;
-            text-align: center;
-        }
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background: #2c6e9e;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: bold;
-            margin: 0 auto 20px;
-        }
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .testimonial-card {
-            background: #f8fafc;
-            padding: 25px;
-            border-radius: 15px;
-        }
-        .clinics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-        .clinic-card {
-            background: #fff;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        .clinic-card:hover {
-            transform: translateY(-5px);
-        }
-        .clinic-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-        .clinic-card h3, .clinic-card p {
-            padding: 10px 15px;
-        }
-        .contact-grid {
-            display: flex;
-            gap: 50px;
-            flex-wrap: wrap;
-        }
-        .contact-info {
-            flex: 1;
-        }
-        .contact-info p {
-            margin: 15px 0;
-        }
-        .contact-info i {
-            width: 30px;
-            color: #2c6e9e;
-        }
-        .contact-form {
-            flex: 1;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: inherit;
-        }
-        footer {
-            background: #1a2a3a;
-            color: #a0b3c9;
-            text-align: center;
-            padding: 30px 0;
-        }
-        @media (max-width: 768px) {
-            .hero-content h1 { font-size: 36px; }
-            .header-flex { flex-direction: column; gap: 15px; }
-            .nav-links { justify-content: center; }
-            .section { padding: 50px 0; }
-        }
+        /* ========== ВЕСЬ ВАШ СТИЛЬ ОСТАЁТСЯ БЕЗ ИЗМЕНЕНИЙ ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #2c3e50; background-color: #ffffff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { display: inline-block; background: #2c6e9e; color: #fff; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; border: none; cursor: pointer; font-size: 1rem; }
+        .btn:hover { background: #1a4b6e; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .btn-outline { background: transparent; border: 2px solid #2c6e9e; color: #2c6e9e; }
+        .btn-outline:hover { background: #2c6e9e; color: #fff; }
+        header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; flex-wrap: wrap; }
+        .logo { font-size: 28px; font-weight: 700; color: #2c6e9e; text-decoration: none; }
+        .logo span { color: #5dade2; }
+        .nav-links { display: flex; gap: 30px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; color: #2c3e50; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #2c6e9e; }
+        .lang-switch { display: flex; gap: 5px; }
+        .lang-btn { background: none; border: 1px solid #ddd; padding: 5px 10px; border-radius: 20px; cursor: pointer; font-weight: 500; transition: all 0.3s; }
+        .lang-btn.active { background: #2c6e9e; color: white; border-color: #2c6e9e; }
+        .hero { background: linear-gradient(135deg, #eef2f7 0%, #ffffff 100%); padding: 80px 0; }
+        .hero-grid { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .hero-content { flex: 1; }
+        .hero-content h1 { font-size: 48px; color: #1a4b6e; margin-bottom: 20px; line-height: 1.2; }
+        .hero-content p { font-size: 18px; color: #4a627a; margin-bottom: 30px; }
+        .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
+        .hero-image { flex: 1; text-align: center; }
+        .hero-image img { max-width: 100%; border-radius: 20px; box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1); }
+        .section { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 36px; margin-bottom: 20px; color: #1a4b6e; }
+        .section-subtitle { text-align: center; max-width: 700px; margin: 0 auto 50px; color: #4a627a; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background: #f8fafc; padding: 30px; border-radius: 15px; text-align: center; transition: transform 0.3s; }
+        .service-card:hover { transform: translateY(-5px); }
+        .service-card i { font-size: 48px; color: #2c6e9e; margin-bottom: 20px; }
+        .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+        .step { flex: 1; min-width: 200px; text-align: center; }
+        .step-number { width: 60px; height: 60px; background: #2c6e9e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; margin: 0 auto 20px; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card { background: #f8fafc; padding: 25px; border-radius: 15px; }
+        .clinics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px; }
+        .clinic-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .clinic-card:hover { transform: translateY(-5px); }
+        .clinic-card img { width: 100%; height: 200px; object-fit: cover; }
+        .clinic-card h3, .clinic-card p { padding: 10px 15px; }
+        .contact-grid { display: flex; gap: 50px; flex-wrap: wrap; }
+        .contact-info { flex: 1; }
+        .contact-info p { margin: 15px 0; }
+        .contact-info i { width: 30px; color: #2c6e9e; }
+        .contact-form { flex: 1; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+        footer { background: #1a2a3a; color: #a0b3c9; text-align: center; padding: 30px 0; }
+        @media (max-width: 768px) { .hero-content h1 { font-size: 36px; } .header-flex { flex-direction: column; gap: 15px; } .nav-links { justify-content: center; } .section { padding: 50px 0; } }
     </style>
 </head>
 <body>
@@ -325,21 +107,9 @@
         <div class="container">
             <h2 class="section-title" data-lang-key="services_title">Наши услуги</h2>
             <div class="services-grid">
-                <div class="service-card">
-                    <i class="fas fa-hospital-user"></i>
-                    <h3 data-lang-key="service1_title">Подбор клиники</h3>
-                    <p data-lang-key="service1_desc">Индивидуальный подбор медицинского учреждения под ваш диагноз и бюджет.</p>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-language"></i>
-                    <h3 data-lang-key="service2_title">Сопровождение с переводом</h3>
-                    <p data-lang-key="service2_desc">Профессиональные медицинские переводчики на всех этапах лечения.</p>
-                </div>
-                <div class="service-card">
-                    <i class="fas fa-plane"></i>
-                    <h3 data-lang-key="service3_title">Полная логистика</h3>
-                    <p data-lang-key="service3_desc">Визовая поддержка, трансфер, бронирование жилья и билетов.</p>
-                </div>
+                <div class="service-card"><i class="fas fa-hospital-user"></i><h3 data-lang-key="service1_title">Подбор клиники</h3><p data-lang-key="service1_desc">Индивидуальный подбор медицинского учреждения под ваш диагноз и бюджет.</p></div>
+                <div class="service-card"><i class="fas fa-language"></i><h3 data-lang-key="service2_title">Сопровождение с переводом</h3><p data-lang-key="service2_desc">Профессиональные медицинские переводчики на всех этапах лечения.</p></div>
+                <div class="service-card"><i class="fas fa-plane"></i><h3 data-lang-key="service3_title">Полная логистика</h3><p data-lang-key="service3_desc">Визовая поддержка, трансфер, бронирование жилья и билетов.</p></div>
             </div>
         </div>
     </section>
@@ -361,21 +131,9 @@
         <div class="container">
             <h2 class="section-title" data-lang-key="clinics_title">Наши партнёры – ведущие клиники Москвы</h2>
             <div class="clinics-grid">
-                <div class="clinic-card">
-                    <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=400&h=200&fit=crop" alt="Сеченовский университет">
-                    <h3>Сеченовский университет</h3>
-                    <p>Ведущий медицинский вуз и клинический центр России.</p>
-                </div>
-                <div class="clinic-card">
-                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=400&h=200&fit=crop" alt="Современная клиника">
-                    <h3>Медицинский центр "Столица"</h3>
-                    <p>Многопрофильная клиника европейского уровня.</p>
-                </div>
-                <div class="clinic-card">
-                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=200&fit=crop" alt="Клиника в центре Москвы">
-                    <h3>НИИ скорой помощи им. Склифосовского</h3>
-                    <p>Экстренная и плановая помощь высшей категории.</p>
-                </div>
+                <div class="clinic-card"><img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=400&h=200&fit=crop" alt="Сеченовский университет"><h3>Сеченовский университет</h3><p>Ведущий медицинский вуз и клинический центр России.</p></div>
+                <div class="clinic-card"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=400&h=200&fit=crop" alt="Современная клиника"><h3>Медицинский центр "Столица"</h3><p>Многопрофильная клиника европейского уровня.</p></div>
+                <div class="clinic-card"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=200&fit=crop" alt="Клиника в центре Москвы"><h3>НИИ скорой помощи им. Склифосовского</h3><p>Экстренная и плановая помощь высшей категории.</p></div>
             </div>
         </div>
     </section>
@@ -402,10 +160,10 @@
                 </div>
                 <div class="contact-form">
                     <form id="contactForm">
-                        <div class="form-group"><input type="text" id="name" placeholder="Ваше имя *" required></div>
-                        <div class="form-group"><input type="tel" id="phone" placeholder="Телефон *" required></div>
-                        <div class="form-group"><input type="email" id="email" placeholder="Email"></div>
-                        <div class="form-group"><textarea id="message" rows="4" placeholder="Опишите вашу ситуацию..."></textarea></div>
+                        <div class="form-group"><input type="text" id="name" name="name" placeholder="Ваше имя *" required></div>
+                        <div class="form-group"><input type="tel" id="phone" name="phone" placeholder="Телефон *" required></div>
+                        <div class="form-group"><input type="email" id="email" name="email" placeholder="Email"></div>
+                        <div class="form-group"><textarea id="message" name="message" rows="4" placeholder="Опишите вашу ситуацию..."></textarea></div>
                         <button type="submit" class="btn">Отправить заявку</button>
                     </form>
                     <div id="formStatus" style="margin-top: 15px; font-weight: bold;"></div>
@@ -468,9 +226,9 @@
     });
     updateLanguage();
 
-    // ---- ОТПРАВКА В GOOGLE SHEETS ----
-        
-const SCRIPT_URL= 'https://script.google.com/macros/s/AKfycbynfWi9wvxJ6BgNh7AFQmrhpbdl_Ane4YkVTNb7CXBb24MM6qQCe9aaYOXMIxW8CgLN/exec';
+    // === ИСПРАВЛЕННАЯ ОТПРАВКА В GOOGLE SHEETS ===
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynfWi9wvxJ6BgNh7AFQmrhpbdl_Ane4YkVTNb7CXBb24MM6qQCe9aaYOXMIxW8CgLN/exec';
+
     const form = document.getElementById('contactForm');
     const statusDiv = document.getElementById('formStatus');
 
@@ -478,25 +236,44 @@ const SCRIPT_URL= 'https://script.google.com/macros/s/AKfycbynfWi9wvxJ6BgNh7AFQm
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             statusDiv.innerText = 'Отправка...';
+
+            // Собираем данные в формате application/x-www-form-urlencoded
             const formData = new FormData(form);
-            const data = new URLSearchParams(formData);
-            data.append('timestamp', new Date().toISOString());
+            const urlEncodedData = new URLSearchParams(formData);
+            // Добавляем timestamp
+            urlEncodedData.append('timestamp', new Date().toISOString());
 
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
-                    body: data
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: urlEncodedData
                 });
-                const result = await response.json();
+                
+                // Так как мы используем mode: 'no-cors' (по умолчанию не ставим), то response может быть opaque.
+                // Но скрипт возвращает JSON. Если нет CORS, то response.ok может быть false.
+                // Попробуем прочитать ответ как текст.
+                const text = await response.text();
+                let result;
+                try {
+                    result = JSON.parse(text);
+                } catch (e) {
+                    // Если не JSON, но статус 200 – считаем успехом
+                    if (response.ok) result = { result: 'success' };
+                    else throw new Error('Ошибка сервера');
+                }
+                
                 if (result.result === 'success') {
                     statusDiv.innerText = 'Заявка отправлена! Мы свяжемся с вами.';
                     form.reset();
                 } else {
-                    throw new Error(result.error);
+                    throw new Error(result.error || 'Неизвестная ошибка');
                 }
             } catch (error) {
                 statusDiv.innerText = 'Ошибка отправки. Попробуйте позже или напишите нам в WhatsApp.';
-                console.error(error);
+                console.error('Ошибка:', error);
             }
         });
     }
